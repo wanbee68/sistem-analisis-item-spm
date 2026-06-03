@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Analisis Item Bahasa Melayu SPM</title>
+  <style>
+    :root {
+      --ink: #14213d;
+      --muted: #64748b;
+      --line: #dbe3ef;
+      --paper: #ffffff;
+      --wash: #f5f7fb;
+      --brand: #0f3b6f;
+      --brand-2: #16837a;
+      --accent: #f2b705;
+      --danger: #c2410c;
+      --ok: #15803d;
+      --shadow: 0 18px 45px rgba(15, 35, 65, .12);
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--wash);
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .hidden { display: none !important; }
+
+    .login-shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        linear-gradient(rgba(15, 59, 111, .82), rgba(20, 33, 61, .68)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='700' viewBox='0 0 1200 700'%3E%3Crect width='1200' height='700' fill='%23eef5f9'/%3E%3Cg fill='none' stroke='%238fb3ca' stroke-width='2' opacity='.75'%3E%3Cpath d='M90 115h430v310H90zM680 100h390v270H680zM170 510h820'/%3E%3Cpath d='M135 160h340M135 205h340M135 250h240M135 295h290M735 155h280M735 205h230M735 255h310'/%3E%3C/g%3E%3Cg fill='%23f2b705' opacity='.9'%3E%3Ccircle cx='565' cy='195' r='45'/%3E%3Crect x='522' y='250' width='86' height='145' rx='8'/%3E%3C/g%3E%3Cg fill='%2316837a' opacity='.82'%3E%3Crect x='132' y='455' width='70' height='48' rx='8'/%3E%3Crect x='222' y='455' width='70' height='48' rx='8'/%3E%3Crect x='312' y='455' width='70' height='48' rx='8'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .login-card {
+      width: min(420px, 100%);
+      background: rgba(255,255,255,.96);
+      border: 1px solid rgba(255,255,255,.85);
+      border-top: 7px solid var(--accent);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .mark {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0;
+      flex: 0 0 auto;
+    }
+
+    .login-card h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .login-card p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 7px;
+    }
+
+    .field {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 11px 12px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field:focus {
+      border-color: var(--brand-2);
+      box-shadow: 0 0 0 3px rgba(22, 131, 122, .13);
+    }
+
+    .btn {
+      min-height: 40px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 9px 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      transition: .18s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn.primary { background: var(--brand); color: #fff; }
+    .btn.teal { background: var(--brand-2); color: #fff; }
+    .btn.gold { background: var(--accent); color: var(--ink); }
+    .btn.ghost { border-color: var(--line); }
+    .btn.danger { color: #fff; background: var(--danger); }
+    .btn.icon { width: 40px; padding: 0; flex: 0 0 auto; }
+
+    .hint {
+      margin: 14px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    .topbar {
+      height: 68px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .top-left, .top-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-chip {
+      max-width: 260px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      min-height: 0;
+    }
+
+    .layout.closed { grid-template-columns: 0 1fr; }
+
+    .sidebar {
+      background: var(--paper);
+      border-right: 1px solid var(--line);
+      overflow: hidden;
+      padding: 14px;
+    }
+
+    .closed .sidebar { padding: 0; border-right: 0; }
+
+    .nav {
+      display: grid;
+      gap: 7px;
+    }
+
+    .nav button {
+      width: 100%;
+      min-height: 44px;
+      justify-content: flex-start;
+      border-color: transparent;
+      color: #334155;
+      background: transparent;
+    }
+
+    .nav button.active {
+      background: var(--accent);
+      color: var(--ink);
+      box-shadow: 0 8px 16px rgba(242, 183, 5, .22);
+    }
+
+    .main {
+      min-width: 0;
+      padding: 22px;
+    }
+
+    .section {
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .page-head h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.2;
+    }
+
+    .page-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 8px 24px rgba(20,33,61,.05);
+    }
+
+    .panel-pad { padding: 18px; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-left: 5px solid var(--brand-2);
+    }
+
+    .stat:nth-child(2) { border-left-color: var(--accent); }
+    .stat:nth-child(3) { border-left-color: var(--brand); }
+    .stat:nth-child(4) { border-left-color: var(--danger); }
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: 10px;
+    }
+
+    .control { min-width: 180px; }
+    .control.small { min-width: 125px; }
+
+    .table-wrap {
+      width: 100%;
+      overflow: auto;
+      border-top: 1px solid var(--line);
+    }
+
+    .table-wrap.mark-entry {
+      max-height: 330px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid #edf2f7;
+      padding: 8px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      background: var(--brand);
+      color: #fff;
+      z-index: 3;
+      white-space: nowrap;
+    }
+
+    th.total-head { background: #9a6700; }
+    td.name-cell {
+      text-align: left;
+      min-width: 230px;
+      font-weight: 800;
+      background: #fff;
+      position: sticky;
+      left: 0;
+      z-index: 2;
+    }
+
+    th:first-child {
+      left: 0;
+      z-index: 4;
+    }
+
+    .mark-input {
+      width: 54px;
+      height: 34px;
+      border: 1px solid transparent;
+      background: #f8fafc;
+      border-radius: 6px;
+      text-align: center;
+    }
+
+    .mark-input:focus {
+      background: #fff;
+      border-color: var(--brand-2);
+      outline: none;
+    }
+
+    .grade {
+      display: inline-grid;
+      place-items: center;
+      min-width: 40px;
+      height: 28px;
+      border-radius: 6px;
+      font-weight: 900;
+      color: #fff;
+      background: var(--brand);
+    }
+
+    .grade.low { background: var(--danger); }
+    .grade.mid { background: #a16207; }
+    .grade.good { background: var(--ok); }
+
+    .empty {
+      padding: 40px 18px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 16px;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 70px 1fr 54px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .track {
+      height: 12px;
+      background: #e8eef6;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: var(--brand-2);
+      border-radius: inherit;
+    }
+
+    .intervention-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .student-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+      background: #fff;
+    }
+
+    .student-card strong { font-size: 14px; }
+    .student-card small { color: var(--muted); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, .45);
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal {
+      width: min(540px, 100%);
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 16px;
+    }
+
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 16px;
+    }
+
+    .form-grid .wide { grid-column: 1 / -1; }
+    .modal-actions {
+      padding: 14px 16px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      font-weight: 800;
+      z-index: 60;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+      color: var(--muted);
+      padding: 12px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    svg.icon {
+      width: 19px;
+      height: 19px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex: 0 0 auto;
+    }
+
+    @media (max-width: 900px) {
+      .layout, .layout.closed { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        top: 68px;
+        bottom: 0;
+        left: 0;
+        width: 260px;
+        z-index: 30;
+        box-shadow: var(--shadow);
+      }
+      .closed .sidebar { display: none; }
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .top-right .user-chip { display: none; }
+      .main { padding: 14px; }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 0 10px; }
+      .app-title { font-size: 13px; }
+      .stats { grid-template-columns: 1fr; }
+      .page-head { display: block; }
+      .page-head .btn { margin-top: 12px; width: 100%; }
+      .control, .control.small { min-width: 100%; }
+      .toolbar .group, .toolbar .group .btn { width: 100%; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .topbar, .sidebar, footer, .no-print, .btn, .modal-backdrop, .toast { display: none !important; }
+      .layout, .layout.closed { display: block; }
+      .main { padding: 0; }
+      .panel { box-shadow: none; border: 0; }
+      th { position: static; }
+      td.name-cell { position: static; }
+      .section { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script>
+    const GURU_DATA = {
+      guruwb: { nama: "Wan Buanan", kelas: ["4C", "4E", "5B"] },
+      guruak: { nama: "Akmal Haizam", kelas: ["4D", "5E"] },
+      gurutg: { nama: "Tengku Shahrolnizam", kelas: ["4B", "4F", "5D"] },
+      gurufar: { nama: "Mohd Farhan", kelas: ["5F"] },
+      guruam: { nama: "Muhamad Amin Muhaimin", kelas: ["5A"] },
+      guruzu: { nama: "Siti Nur Zulaikha", kelas: ["5C"] },
+      gururos: { nama: "Che Rosma", kelas: ["4A"] }
+    };
+
+    const ALL_CLASSES = ["4A","4B","4C","4D","4E","4F","5A","5B","5C","5D","5E","5F"];
+    const MARK_FIELDS = [
+      ["K1A", "K1A"], ["K1B", "K1B"], ["S1", "S1"], ["S2", "S2"], ["S3", "S3"], ["S4", "S4"], ["S5", "S5"],
+      ["S6i", "S6i"], ["S6ii", "S6ii"], ["S6iii", "S6iii"], ["S6iv", "S6iv"],
+      ["S7i", "S7i"], ["S7ii", "S7ii"], ["S7iii", "S7iii"], ["S7iv", "S7iv"],
+      ["S8i", "S8i"], ["S8ii", "S8ii"], ["S9", "S9"],
+      ["Individu", "Ind"], ["Kumpulan", "Kun"], ["Kertas4", "K4"]
+    ];
+    const STORAGE_KEY = "analisis_item_bm_spm_students_v1";
+
+    const state = {
+      isAuthenticated: false,
+      user: null,
+      activeMenu: "Dashboard",
+      selectedKelas: "",
+      isSidebarOpen: true,
+      students: [],
+      modalOpen: false,
+      toast: ""
+    };
+
+    const root = document.getElementById("root");
+
+    function icon(name) {
+      const paths = {
+        menu: "<path d='M4 6h16M4 12h16M4 18h16'/>",
+        upload: "<path d='M12 3v12'/><path d='m7 8 5-5 5 5'/><path d='M5 21h14'/>",
+        logout: "<path d='M10 17l5-5-5-5'/><path d='M15 12H3'/><path d='M21 19V5a2 2 0 0 0-2-2h-5'/>",
+        dashboard: "<path d='M3 13h8V3H3z'/><path d='M13 21h8V11h-8z'/><path d='M13 3h8v6h-8z'/><path d='M3 21h8v-6H3z'/>",
+        list: "<path d='M8 6h13M8 12h13M8 18h13'/><path d='M3 6h.01M3 12h.01M3 18h.01'/>",
+        chart: "<path d='M3 3v18h18'/><path d='M7 16V9M12 16V5M17 16v-3'/>",
+        file: "<path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><path d='M8 13h8M8 17h5'/>",
+        print: "<path d='M6 9V2h12v7'/><path d='M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2'/><path d='M6 14h12v8H6z'/>",
+        sheet: "<path d='M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z'/><path d='M14 2v6h6'/><path d='M8 13h8M8 17h8M12 13v8'/>",
+        user: "<path d='M20 21a8 8 0 0 0-16 0'/><circle cx='12' cy='7' r='4'/>",
+        plus: "<path d='M12 5v14M5 12h14'/>",
+        trash: "<path d='M3 6h18'/><path d='M8 6V4h8v2'/><path d='M19 6l-1 14H6L5 6'/><path d='M10 11v6M14 11v6'/>",
+        save: "<path d='M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z'/><path d='M17 21v-8H7v8'/><path d='M7 3v5h8'/>",
+        close: "<path d='M18 6 6 18M6 6l12 12'/>",
+        download: "<path d='M12 3v12'/><path d='m7 10 5 5 5-5'/><path d='M5 21h14'/>"
+      };
+      return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ""}</svg>`;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[char]));
+    }
+
+    function loadStudents() {
+      try {
+        state.students = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      } catch {
+        state.students = [];
+      }
+    }
+
+    function saveStudents() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.students));
+    }
+
+    function showToast(message) {
+      state.toast = message;
+      render();
+      window.clearTimeout(showToast.timer);
+      showToast.timer = window.setTimeout(() => {
+        state.toast = "";
+        render();
+      }, 2200);
+    }
+
+    function allowedClasses() {
+      return state.user?.role === "admin" ? ALL_CLASSES : state.user?.kelas || [];
+    }
+
+    function calculateTotals(student) {
+      const total = MARK_FIELDS.reduce((sum, [field]) => sum + Number(student[field] || 0), 0);
+      const percent = total / 300 * 100;
+      let grade = "G";
+      if (percent >= 90) grade = "A+";
+      else if (percent >= 85) grade = "A";
+      else if (percent >= 80) grade = "A-";
+      else if (percent >= 75) grade = "B+";
+      else if (percent >= 70) grade = "B";
+      else if (percent >= 65) grade = "C+";
+      else if (percent >= 60) grade = "C";
+      else if (percent >= 50) grade = "D";
+      else if (percent >= 40) grade = "E";
+      return { total, percent, grade };
+    }
+
+    function gradeClass(grade) {
+      if (["A+","A","A-","B+","B"].includes(grade)) return "good";
+      if (["C+","C","D"].includes(grade)) return "mid";
+      return "low";
+    }
+
+    function visibleStudents() {
+      const classes = allowedClasses();
+      return state.students.filter(student => classes.includes(student.Kelas));
+    }
+
+    function selectedStudents() {
+      return visibleStudents().filter(student => !state.selectedKelas || student.Kelas === state.selectedKelas);
+    }
+
+    function summary() {
+      const rows = selectedStudents();
+      const count = rows.length;
+      const totals = rows.map(calculateTotals);
+      const avg = count ? totals.reduce((sum, item) => sum + item.percent, 0) / count : 0;
+      const pass = totals.filter(item => item.grade !== "G").length;
+      const critical = totals.filter(item => item.percent < 40).length;
+      return { count, avg, pass, critical };
+    }
+
+    function parseCsv(text) {
+      const rows = [];
+      let row = [];
+      let current = "";
+      let quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+        const next = text[i + 1];
+        if (char === '"' && quoted && next === '"') {
+          current += '"';
+          i++;
+        } else if (char === '"') {
+          quoted = !quoted;
+        } else if (char === "," && !quoted) {
+          row.push(current);
+          current = "";
+        } else if ((char === "\n" || char === "\r") && !quoted) {
+          if (char === "\r" && next === "\n") i++;
+          row.push(current);
+          if (row.some(cell => cell.trim() !== "")) rows.push(row);
+          row = [];
+          current = "";
+        } else {
+          current += char;
+        }
+      }
+      row.push(current);
+      if (row.some(cell => cell.trim() !== "")) rows.push(row);
+      return rows;
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const password = document.getElementById("password").value.trim();
+      if (password === "addsis") {
+        state.user = { role: "admin", nama: "Admin Utama" };
+      } else if (GURU_DATA[password]) {
+        state.user = { role: "guru", id: password, ...GURU_DATA[password] };
+      } else {
+        showToast("Kata laluan salah.");
+        return;
+      }
+      state.isAuthenticated = true;
+      state.selectedKelas = allowedClasses()[0] || "";
+      render();
+    }
+
+    function logout() {
+      state.isAuthenticated = false;
+      state.user = null;
+      state.activeMenu = "Dashboard";
+      state.selectedKelas = "";
+      render();
+    }
+
+    function uploadCsv(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = event => {
+        const rows = parseCsv(String(event.target.result || ""));
+        const dataRows = rows[0]?.[0]?.toLowerCase().includes("nama") ? rows.slice(1) : rows;
+        const allowed = allowedClasses();
+        let imported = 0;
+        const newStudents = dataRows.map((cols, index) => {
+          const student = {
+            id: `${Date.now()}-${index}`,
+            Nama: (cols[0] || "").trim(),
+            Kelas: (cols[1] || "").trim().toUpperCase()
+          };
+          MARK_FIELDS.forEach(([field], i) => student[field] = Number(cols[i + 2] || 0));
+          return student;
+        }).filter(student => {
+          const valid = student.Nama && allowed.includes(student.Kelas);
+          if (valid) imported++;
+          return valid;
+        });
+        state.students = [...state.students, ...newStudents];
+        saveStudents();
+        render();
+        showToast(`${imported} rekod berjaya diimport.`);
+      };
+      reader.readAsText(file);
+    }
+
+    function addStudent(event) {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const nama = String(form.get("nama") || "").trim();
+      const kelas = String(form.get("kelas") || "").trim();
+      if (!nama || !kelas) return;
+      const student = { id: String(Date.now()), Nama: nama, Kelas: kelas };
+      MARK_FIELDS.forEach(([field]) => student[field] = 0);
+      state.students.push(student);
+      state.modalOpen = false;
+      state.selectedKelas = kelas;
+      saveStudents();
+      render();
+      showToast("Murid baharu ditambah.");
+    }
+
+    function updateMark(id, field, value) {
+      const student = state.students.find(item => item.id === id);
+      if (!student) return;
+      const number = Math.max(0, Math.min(100, Number(value || 0)));
+      student[field] = Number.isFinite(number) ? number : 0;
+      saveStudents();
+      updateRenderedTotals(id);
+    }
+
+    function updateRenderedTotals(id) {
+      const student = state.students.find(item => item.id === id);
+      const row = document.querySelector(`[data-row-id="${CSS.escape(id)}"]`);
+      if (!student || !row) return;
+      const result = calculateTotals(student);
+      row.querySelector("[data-total] strong").textContent = result.total;
+      row.querySelector("[data-percent]").textContent = result.percent.toFixed(2);
+      const grade = row.querySelector("[data-grade]");
+      grade.textContent = result.grade;
+      grade.className = `grade ${gradeClass(result.grade)}`;
+    }
+
+    function deleteStudent(id) {
+      const student = state.students.find(item => item.id === id);
+      if (!student) return;
+      if (!confirm(`Padam rekod ${student.Nama}?`)) return;
+      state.students = state.students.filter(item => item.id !== id);
+      saveStudents();
+      render();
+      showToast("Rekod dipadam.");
+    }
+
+    function downloadTemplate() {
+      const header = ["Nama","Kelas",...MARK_FIELDS.map(([field]) => field)].join(",");
+      const sample = "Ali bin Abu,4A,12,15,8,7,6,8,9,5,5,4,4,6,6,5,5,8,7,10,30,25,35";
+      downloadFile("template-analisis-item-bm-spm.csv", `${header}\n${sample}\n`);
+    }
+
+    function exportCsv() {
+      const header = ["Nama","Kelas",...MARK_FIELDS.map(([field]) => field),"Jumlah","Peratus","Gred"];
+      const rows = selectedStudents().map(student => {
+        const result = calculateTotals(student);
+        return [
+          student.Nama, student.Kelas, ...MARK_FIELDS.map(([field]) => student[field] || 0),
+          result.total, result.percent.toFixed(2), result.grade
+        ].map(csvCell).join(",");
+      });
+      downloadFile("data-analisis-item-bm-spm.csv", `${header.join(",")}\n${rows.join("\n")}\n`);
+    }
+
+    function csvCell(value) {
+      const text = String(value ?? "");
+      return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = filename;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    }
+
+    function dashboardView() {
+      const data = summary();
+      const classes = allowedClasses();
+      const rows = visibleStudents();
+      const byClass = classes.map(kelas => {
+        const classRows = rows.filter(student => student.Kelas === kelas);
+        const avg = classRows.length
+          ? classRows.reduce((sum, student) => sum + calculateTotals(student).percent, 0) / classRows.length
+          : 0;
+        return { kelas, count: classRows.length, avg };
+      });
+      return `
+        <section class="section">
+          <div class="page-head">
+            <div>
+              <h2>Dashboard</h2>
+              <p>Ringkasan prestasi dan liputan kelas untuk ${escapeHtml(state.user.nama)}.</p>
+            </div>
+            <button class="btn gold no-print" data-action="print">${icon("print")} Cetak</button>
+          </div>
+          ${statsHtml(data)}
+          <div class="grid-2">
+            <div class="panel panel-pad">
+              <h3>Purata Mengikut Kelas</h3>
+              <div class="bars">
+                ${byClass.map(item => `
+                  <div class="bar-row">
+                    <span>${item.kelas}</span>
+                    <div class="track"><div class="fill" style="width:${Math.min(100, item.avg)}%"></div></div>
+                    <span>${item.count ? item.avg.toFixed(1) : "-"}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="panel panel-pad">
+              <h3>Akses Sistem</h3>
+              <p class="hint">Admin boleh melihat semua kelas. Guru hanya melihat kelas yang ditetapkan melalui kata laluan masing-masing.</p>
+              <div class="bars" style="margin-top:16px">
+                ${classes.map(kelas => `
+                  <div class="bar-row">
+                    <span>${kelas}</span>
+                    <div class="track"><div class="fill" style="width:${rows.some(s => s.Kelas === kelas) ? 100 : 0}%"></div></div>
+                    <span>${rows.filter(s => s.Kelas === kelas).length}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function statsHtml(data) {
+      const passRate = data.count ? data.pass / data.count * 100 : 0;
+      return `
+        <div class="stats">
+          <div class="panel stat"><span>Bilangan Murid</span><strong>${data.count}</strong></div>
+          <div class="panel stat"><span>Purata Markah</span><strong>${data.avg.toFixed(1)}%</strong></div>
+          <div class="panel stat"><span>Kadar Lulus</span><strong>${passRate.toFixed(1)}%</strong></div>
+          <div class="panel stat"><span>Perlu Intervensi</span><strong>${data.critical}</strong></div>
+        </div>
+      `;
+    }
+
+    function listView() {
+      const rows = selectedStudents();
+      return `
+        <section class="section">
+          <div class="page-head">
+            <div>
+              <h2>Senarai Nama & Input Markah</h2>
+              <p>Masukkan markah mengikut item, muat naik CSV, atau tambah murid secara manual.</p>
+            </div>
+            <button class="btn teal no-print" data-action="open-modal">${icon("plus")} Murid</button>
+          </div>
+          <div class="panel">
+            ${toolbarHtml()}
+            ${rows.length ? tableHtml(rows, true) : `<div class="empty">Tiada rekod untuk kelas ini. Muat naik CSV atau tambah murid baharu.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function toolbarHtml() {
+      return `
+        <div class="toolbar panel-pad no-print">
+          <div class="group">
+            <div class="control small">
+              <label for="kelas">Kelas</label>
+              <select class="field" id="kelas" data-action="select-class">
+                <option value="">Semua</option>
+                ${allowedClasses().map(kelas => `<option value="${kelas}" ${state.selectedKelas === kelas ? "selected" : ""}>${kelas}</option>`).join("")}
+              </select>
+            </div>
+            <label class="btn primary" style="margin:0">
+              ${icon("upload")} Muat Naik CSV
+              <input class="hidden" type="file" accept=".csv" data-action="upload-csv">
+            </label>
+            <button class="btn ghost" data-action="template">${icon("download")} Template</button>
+          </div>
+          <div class="group">
+            <button class="btn ghost" data-action="export">${icon("sheet")} Eksport</button>
+            <button class="btn gold" data-action="print">${icon("print")} Cetak</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function tableHtml(rows, editable) {
+      return `
+        <div class="table-wrap ${editable ? "mark-entry" : ""}">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Kelas</th>
+                ${MARK_FIELDS.map(([, label]) => `<th>${label}</th>`).join("")}
+                <th class="total-head">Jum</th>
+                <th class="total-head">%</th>
+                <th class="total-head">Gred</th>
+                ${editable ? `<th class="no-print">Padam</th>` : ""}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(student => {
+                const result = calculateTotals(student);
+                return `
+                  <tr data-row-id="${student.id}">
+                    <td class="name-cell">${escapeHtml(student.Nama)}</td>
+                    <td>${escapeHtml(student.Kelas)}</td>
+                    ${MARK_FIELDS.map(([field]) => `
+                      <td>${editable
+                        ? `<input class="mark-input" type="number" min="0" max="100" value="${Number(student[field] || 0)}" data-action="mark" data-id="${student.id}" data-field="${field}">`
+                        : Number(student[field] || 0)
+                      }</td>
+                    `).join("")}
+                    <td data-total><strong>${result.total}</strong></td>
+                    <td data-percent>${result.percent.toFixed(2)}</td>
+                    <td><span data-grade class="grade ${gradeClass(result.grade)}">${result.grade}</span></td>
+                    ${editable ? `<td class="no-print"><button class="btn icon ghost" title="Padam" data-action="delete" data-id="${student.id}">${icon("trash")}</button></td>` : ""}
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function analysisView() {
+      const data = summary();
+      const rows = selectedStudents();
+      const gradeOrder = ["A+","A","A-","B+","B","C+","C","D","E","G"];
+      const gradeCounts = gradeOrder.map(grade => ({
+        grade,
+        count: rows.filter(student => calculateTotals(student).grade === grade).length
+      }));
+      const itemAverages = MARK_FIELDS.map(([field, label]) => ({
+        label,
+        avg: rows.length ? rows.reduce((sum, student) => sum + Number(student[field] || 0), 0) / rows.length : 0
+      }));
+      const maxAvg = Math.max(1, ...itemAverages.map(item => item.avg));
+      return `
+        <section class="section">
+          <div class="page-head">
+            <div>
+              <h2>Analisis</h2>
+              <p>Taburan gred dan purata item untuk kelas terpilih.</p>
+            </div>
+          </div>
+          ${toolbarHtml()}
+          ${statsHtml(data)}
+          <div class="grid-2">
+            <div class="panel panel-pad">
+              <h3>Taburan Gred</h3>
+              <div class="bars">
+                ${gradeCounts.map(item => `
+                  <div class="bar-row">
+                    <span>${item.grade}</span>
+                    <div class="track"><div class="fill" style="width:${rows.length ? item.count / rows.length * 100 : 0}%"></div></div>
+                    <span>${item.count}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+            <div class="panel panel-pad">
+              <h3>Purata Item</h3>
+              <div class="bars">
+                ${itemAverages.map(item => `
+                  <div class="bar-row">
+                    <span>${item.label}</span>
+                    <div class="track"><div class="fill" style="width:${item.avg / maxAvg * 100}%"></div></div>
+                    <span>${item.avg.toFixed(1)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function interventionView() {
+      const rows = selectedStudents()
+        .map(student => ({ student, result: calculateTotals(student) }))
+        .filter(item => item.result.percent < 50)
+        .sort((a, b) => a.result.percent - b.result.percent);
+      return `
+        <section class="section">
+          <div class="page-head">
+            <div>
+              <h2>Intervensi</h2>
+              <p>Senarai murid yang memerlukan bimbingan segera berdasarkan markah bawah 50%.</p>
+            </div>
+            <button class="btn gold no-print" data-action="print">${icon("print")} Cetak</button>
+          </div>
+          ${toolbarHtml()}
+          <div class="panel panel-pad">
+            <div class="intervention-list">
+              ${rows.length ? rows.map(({ student, result }) => `
+                <div class="student-card">
+                  <div>
+                    <strong>${escapeHtml(student.Nama)}</strong><br>
+                    <small>${student.Kelas} | ${result.total}/300 | ${result.percent.toFixed(2)}% | Gred ${result.grade}</small>
+                  </div>
+                  <span class="grade ${gradeClass(result.grade)}">${result.grade}</span>
+                </div>
+              `).join("") : `<div class="empty">Tiada murid dalam senarai intervensi untuk pilihan semasa.</div>`}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function printView() {
+      const rows = selectedStudents();
+      return `
+        <section class="section">
+          <div class="page-head">
+            <div>
+              <h2>Laporan Cetak PDF</h2>
+              <p>Gunakan fungsi cetak pelayar dan pilih Save as PDF.</p>
+            </div>
+            <button class="btn gold no-print" data-action="print">${icon("print")} Cetak PDF</button>
+          </div>
+          ${toolbarHtml()}
+          <div class="panel panel-pad">
+            <h3>Sistem Analisis Item Bahasa Melayu SPM</h3>
+            <p class="hint">Guru: ${escapeHtml(state.user.nama)} | Kelas: ${state.selectedKelas || "Semua"} | Jumlah murid: ${rows.length}</p>
+          </div>
+          <div class="panel" style="margin-top:14px">
+            ${rows.length ? tableHtml(rows, false) : `<div class="empty">Tiada rekod untuk dicetak.</div>`}
+          </div>
+        </section>
+      `;
+    }
+
+    function modalHtml() {
+      if (!state.modalOpen) return "";
+      return `
+        <div class="modal-backdrop">
+          <form class="modal" data-action="add-student">
+            <div class="modal-head">
+              <h3>Tambah Murid</h3>
+              <button type="button" class="btn icon ghost" title="Tutup" data-action="close-modal">${icon("close")}</button>
+            </div>
+            <div class="form-grid">
+              <div class="wide">
+                <label for="nama">Nama Murid</label>
+                <input class="field" id="nama" name="nama" required autocomplete="off">
+              </div>
+              <div>
+                <label for="kelas-modal">Kelas</label>
+                <select class="field" id="kelas-modal" name="kelas" required>
+                  ${allowedClasses().map(kelas => `<option value="${kelas}" ${state.selectedKelas === kelas ? "selected" : ""}>${kelas}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn ghost" data-action="close-modal">Batal</button>
+              <button class="btn teal" type="submit">${icon("save")} Simpan</button>
+            </div>
+          </form>
+        </div>
+      `;
+    }
+
+    function loginView() {
+      return `
+        <main class="login-shell">
+          <form class="login-card" data-action="login">
+            <div class="brand-lockup">
+              <div class="mark">BM</div>
+              <div>
+                <h1>Sistem Analisis Item Bahasa Melayu SPM</h1>
+                <p>Pengurusan markah, analisis kelas dan laporan intervensi.</p>
+              </div>
+            </div>
+            <label for="password">Kata laluan</label>
+            <input class="field" id="password" type="password" placeholder="Masukkan kata laluan" autocomplete="current-password">
+            <button class="btn primary" style="width:100%; margin-top:14px" type="submit">${icon("user")} Log Masuk</button>
+          </form>
+        </main>
+      `;
+    }
+
+    function appView() {
+      const nav = [
+        ["Dashboard", "dashboard"],
+        ["Senarai Nama", "list"],
+        ["Analisis", "chart"],
+        ["Intervensi", "file"],
+        ["Cetak PDF", "print"]
+      ];
+      const content = {
+        "Dashboard": dashboardView,
+        "Senarai Nama": listView,
+        "Analisis": analysisView,
+        "Intervensi": interventionView,
+        "Cetak PDF": printView
+      }[state.activeMenu]();
+      return `
+        <div class="app">
+          <header class="topbar">
+            <div class="top-left">
+              <button class="btn icon ghost" title="Menu" data-action="toggle-sidebar">${icon("menu")}</button>
+              <div class="mark" style="width:42px;height:42px;border-radius:8px">BM</div>
+              <div class="app-title">ANALISIS ITEM BAHASA MELAYU SPM</div>
+            </div>
+            <div class="top-right">
+              <div class="user-chip">${icon("user")} ${escapeHtml(state.user.nama)}</div>
+              <button class="btn danger" data-action="logout">${icon("logout")} Keluar</button>
+            </div>
+          </header>
+          <div class="layout ${state.isSidebarOpen ? "" : "closed"}">
+            <aside class="sidebar no-print">
+              <nav class="nav">
+                ${nav.map(([name, iconName]) => `
+                  <button class="btn ${state.activeMenu === name ? "active" : ""}" data-action="nav" data-menu="${name}">
+                    ${icon(iconName)} ${name}
+                  </button>
+                `).join("")}
+              </nav>
+            </aside>
+            <main class="main">${content}</main>
+          </div>
+          <footer>(c) CikguWanBeeArt 2026</footer>
+          ${modalHtml()}
+          ${state.toast ? `<div class="toast">${escapeHtml(state.toast)}</div>` : ""}
+        </div>
+      `;
+    }
+
+    function render() {
+      root.innerHTML = state.isAuthenticated ? appView() : loginView();
+      bindEvents();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll("[data-action]").forEach(element => {
+        const action = element.dataset.action;
+        if (action === "login") element.addEventListener("submit", handleLogin);
+        if (action === "logout") element.addEventListener("click", logout);
+        if (action === "toggle-sidebar") element.addEventListener("click", () => { state.isSidebarOpen = !state.isSidebarOpen; render(); });
+        if (action === "nav") element.addEventListener("click", () => { state.activeMenu = element.dataset.menu; render(); });
+        if (action === "select-class") element.addEventListener("change", event => { state.selectedKelas = event.target.value; render(); });
+        if (action === "upload-csv") element.addEventListener("change", event => uploadCsv(event.target.files[0]));
+        if (action === "mark") element.addEventListener("input", event => updateMark(element.dataset.id, element.dataset.field, event.target.value));
+        if (action === "delete") element.addEventListener("click", () => deleteStudent(element.dataset.id));
+        if (action === "open-modal") element.addEventListener("click", () => { state.modalOpen = true; render(); });
+        if (action === "close-modal") element.addEventListener("click", () => { state.modalOpen = false; render(); });
+        if (action === "add-student") element.addEventListener("submit", addStudent);
+        if (action === "template") element.addEventListener("click", downloadTemplate);
+        if (action === "export") element.addEventListener("click", exportCsv);
+        if (action === "print") element.addEventListener("click", () => window.print());
+      });
+    }
+
+    loadStudents();
+    render();
+  </script>
+</body>
+</html>
